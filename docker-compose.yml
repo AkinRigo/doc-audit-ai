@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: doc-audit-postgres
+    environment:
+      POSTGRES_DB: doc_audit
+      POSTGRES_USER: akin
+      POSTGRES_PASSWORD: devpassword
+    ports:
+      - "5434:5432"
+      #aqui é mportante porque garante que os EMBEDDINGS gravados no banco continuem
+      #sendo salvos se alguém reiniciar o PC ou o container parar. Isso é EMBEDDINGS.
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U akin -d doc_audit"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:

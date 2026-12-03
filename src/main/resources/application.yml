@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: doc-audit-ai
+  config:
+    import: optional:file:src/.env[.properties]
+  datasource:
+    url: jdbc:postgresql://localhost:5434/doc_audit
+    username: akin
+    password: devpassword
+  flyway:
+    enabled: true
+  ai:
+    openai:
+      api-key: ${GEMINI_API_KEY}
+      base-url: https://generativelanguage.googleapis.com/v1beta/openai
+      chat:
+        options:
+          model: gemini-3.5-flash-lite
+          temperature: 0.1
+      embedding:
+        options:
+          model: gemini-embedding-001
+          dimensions: 1536
+    vectorstore:
+      pgvector:
+        initialize-schema: false
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+        dimensions: 1536

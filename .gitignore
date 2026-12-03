@@ -1,0 +1,12 @@
+# Credenciais
+.env
+*.env
+src/.env
+
+# Build (Maven)
+target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
